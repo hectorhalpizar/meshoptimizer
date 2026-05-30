@@ -265,7 +265,12 @@ $(BUILD)/%.c.o: %.c
 
 -include $(OBJECTS:.o=.d)
 
+BUILD_DIR=build
+cmake:
+	cmake -S . -B $(BUILD_DIR) -DMESHOPT_BUILD_GLTFPACK=ON -DMESHOPT_BUILD_SHARED_LIBS=ON MESHOPT_INSTALL=OFF
+	cmake --build $(BUILD_DIR)
+
 clean:
-	rm -rf $(BUILD)
+	rm -rf $(BUILD) $(BUILD_DIR)
 
 .PHONY: all clean format js
